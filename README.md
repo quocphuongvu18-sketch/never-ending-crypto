@@ -7,10 +7,9 @@ Write-up and solver for the Never Ending Crypto challenge.
 ```text
 one_file_solver.py      # Standalone solver for all 8 levels
 README.md               # This overview
-docs/NeverEndingCrypto.pdf  # Full PDF write-up
 ```
 
-[Download the full PDF write-up](./docs/NeverEndingCrypto.pdf)
+[Download the full PDF write-up](https://github.com/quocphuongvu18-sketch/never-ending-crypto/releases/latest/download/NeverEndingCrypto.pdf)
 
 ## Run the solver
 
