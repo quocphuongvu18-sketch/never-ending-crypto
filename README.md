@@ -10,6 +10,10 @@ NeverEndingCrypto.pdf   # Full write-up
 README.md               # This overview
 ```
 
+GitHub may not preview every page of this PDF in the browser. Download the
+file or open [NeverEndingCrypto.pdf](./NeverEndingCrypto.pdf) directly to view
+the complete 26-page write-up.
+
 ## Run the solver
 
 ```powershell
