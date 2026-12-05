@@ -1,55 +1,37 @@
 # Never Ending Crypto - TUCTF26
 
-Write-up và solver cho challenge `Never Ending Crypto`.
+Write-up and solver for the Never Ending Crypto challenge.
 
-## Cấu trúc
+## Files
 
 ```text
-common.py              # Morse, un_l2 và TCP client
-one_file_solver.py     # Solver độc lập cho cả 8 level
-solve_all.py           # Solver dùng các module trong levels/
-solve_level.py         # Chạy một level riêng
-levels/level0.py       # Morse thuần
-levels/level1.py       # ROT13 + Morse
-levels/level2.py       # Hoán vị 3 nhóm + Morse
-levels/level3.py       # Bảng thay thế TAILOR + Morse
-levels/level4.py       # Hoán vị 3 nhóm + ROT13 + Morse
-levels/level5.py       # Vigenère với khóa SKYBOAT + Morse
-levels/level6.py       # Bảng WORLD + hoán vị 3 nhóm + Morse
-levels/level7.py       # Bảng token Morse tuần hoàn 8 vị trí
+one_file_solver.py      # Standalone solver for all 8 levels
+NeverEndingCrypto.pdf   # Full write-up
+README.md               # This overview
 ```
 
-## Chạy solver một file
+## Run the solver
 
 ```powershell
 python one_file_solver.py
 ```
 
-File này không phụ thuộc vào `common.py` hoặc thư mục `levels/`.
+The solver contains the Morse table, socket client, oracle probes, and
+decoders for levels 0 through 7 in one file. It does not depend on any other
+Python file in this repository.
 
-## Chạy từng level
+## Level summary
 
-```powershell
-python solve_level.py 0
-python solve_level.py 1
-```
-
-Thay số cuối bằng level từ `0` đến `7`.
-
-## Ý tưởng giải
-
-Mỗi level có một chosen-plaintext oracle. Gửi chuỗi đã biết, giải lớp Morse, so sánh plaintext/ciphertext, rồi dựng decoder đảo ngược. Các phép biến đổi phải được đảo theo thứ tự ngược với lúc mã hóa.
-
-| Level | Phép mã hóa | Phép giải |
+| Level | Encryption | Inverse |
 |---|---|---|
-| 0 | Morse | Giải Morse |
-| 1 | ROT13 rồi Morse | Giải Morse rồi ROT13 |
-| 2 | Hoán vị `s[0::3] + s[1::3] + s[2::3]` rồi Morse | `un_l2` rồi giải Morse |
-| 3 | Thay thế bảng keyword `TAILOR` rồi Morse | Giải Morse rồi dùng bảng ngược |
-| 4 | Hoán vị 3 nhóm, ROT13, Morse | Giải Morse, `un_l2`, ROT13 |
-| 5 | Vigenère khóa `SKYBOAT`, Morse | Giải Morse rồi trừ keystream |
-| 6 | Thay thế bảng `WORLD`, hoán vị 3 nhóm, Morse | Giải Morse, `un_l2`, bảng ngược |
-| 7 | Thay thế token theo chu kỳ 8 và hoán vị token | `un_l2` trên list token, tra bảng theo `i % 8` |
+| 0 | Morse | Decode Morse |
+| 1 | ROT13, then Morse | Decode Morse, then ROT13 |
+| 2 | Three-group transposition, then Morse | `un_l2`, then decode Morse |
+| 3 | TAILOR keyword substitution, then Morse | Decode Morse and inverse table |
+| 4 | Three-group transposition, ROT13, Morse | Decode Morse, `un_l2`, ROT13 |
+| 5 | Vigenere with key `SKYBOAT`, then Morse | Decode Morse and subtract keystream |
+| 6 | WORLD keyword substitution, transposition, Morse | Decode Morse, `un_l2`, inverse table |
+| 7 | Position-periodic Morse token table and transposition | `un_l2` on tokens, then lookup by `i % 8` |
 
 ## Flag
 
