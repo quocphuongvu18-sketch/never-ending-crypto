@@ -6,13 +6,8 @@ Write-up and solver for the Never Ending Crypto challenge.
 
 ```text
 one_file_solver.py      # Standalone solver for all 8 levels
-NeverEndingCrypto.pdf   # Full write-up
 README.md               # This overview
 ```
-
-GitHub may not preview every page of this PDF in the browser. Use the direct
-[PDF download](https://raw.githubusercontent.com/quocphuongvu18-sketch/never-ending-crypto/main/NeverEndingCrypto.pdf)
-to download and open the complete 26-page write-up in a PDF reader.
 
 ## Run the solver
 
