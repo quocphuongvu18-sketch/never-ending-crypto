@@ -1,5 +1,3 @@
-"""Solver một file cho cả 8 level của Never Ending Crypto."""
-
 import socket
 
 
@@ -25,7 +23,6 @@ def dec_morse(line):
 
 
 def un_l2(seq):
-    """Đảo phép seq[0::3] + seq[1::3] + seq[2::3]."""
     n = len(seq)
     r0 = (n + 2) // 3
     r1 = (n + 1) // 3
@@ -87,7 +84,6 @@ class Client:
 
 
 def print_remaining(client, prefix=""):
-    """In marker đã nhận cùng toàn bộ dữ liệu còn lại của server."""
     print(prefix, end="")
     if client.buffer:
         print(client.buffer, end="")
@@ -108,7 +104,6 @@ def print_remaining(client, prefix=""):
 
 
 def make_decoder(level, oracle_cipher):
-    """Tạo hàm giải mã tương ứng với level và kết quả oracle."""
     if level == 0:
         return AZ, lambda challenge: dec_morse(challenge)
 
@@ -227,7 +222,6 @@ def solve_all():
                 print(tail.strip())
                 break
 
-        # Sau level cuối, flag đôi khi được gửi sau một prompt menu.
         if client.buffer:
             print(client.buffer, end="")
             client.buffer = ""
